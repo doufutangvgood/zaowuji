@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>造物集 · 王子恒</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40"><path d="M4 11 20 3l16 8v18l-16 8L4 29zM4 11l16 9 16-9M20 20v17M4 20l16 9 16-9M12 7l16 9"/></svg>造物集<span>王子恒</span></div><nav id="works"></nav><button id="directory" data-i="grid" aria-label="作品目录"></button></header>
+<main id="reader"><div id="flow">
+<section id="workbench">
+<canvas id="shadows"></canvas><canvas id="scene" aria-label="三维模型，拖动檐层拆装，拖动空白处旋转，轻点檐层查看结构"></canvas><div id="target"></div>
+<div id="front" class="caption"><small>01　/　通州文创</small>
+<h1>塔影通州</h1><h2>燃灯塔层叠印章</h2><p>塔檐叠成古塔，取下一层，<br>在纸上留一景通州。</p>
+<button id="demo" class="textbutton" data-i="play">拆解演示</button></div>
+<div id="tools">
+<button id="gravity" data-i="gravity" aria-label="关闭重力" aria-pressed="true"></button>
+<button id="spread" data-i="layers" aria-label="逐层展开"></button>
+<button id="home" data-i="reset" aria-label="重置">重置</button>
+</div>
+<div class="hint" id="state" role="status">正在读取模型…</div>
+<div id="movie" hidden><div class="caption"><small id="partname"></small><h1 id="action"></h1><p id="explain"></p></div>
+<button id="back" data-i="close" aria-label="回到整塔"></button>
+<div class="scrub"><button id="play" data-i="pause" aria-label="暂停"></button><input type="range" aria-label="拆解进度" min="0" max="2400" value="0" id="time"><output id="clock"></output></div></div>
+</section>
+</div>
+<button id="prev" class="side" data-i="prev" aria-label="上一个细节"></button><button id="next" class="side" data-i="next" aria-label="下一个细节"></button>
+</main>
+<footer><button id="notes" data-i="code">AI 协作</button><button id="down"></button><span id="count"></span></footer>
+<dialog id="drawer"><button class="close" data-i="close" aria-label="关闭"></button><article></article></dialog>
+<dialog id="lightbox"><button class="close" data-i="close" aria-label="关闭"></button><img alt=""></dialog>
+<dialog id="experience" aria-label="三教交互体验"><div><button id="returnToSite" data-i="prev">返回作品集</button><span id="appTip"></span></div></dialog>
+<script src="media/geometry.js"></script><script src="media/tripo.js"></script><script src="content.js"></script><script src="viewer.js"></script><script src="pair.js"></script></body></html>
