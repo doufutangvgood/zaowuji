@@ -1,0 +1,273 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>塔影通州｜AI 创作记录</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#f7f6f0;color:#243234;font:15px/1.85 "Microsoft YaHei",sans-serif;--red:#993d2b;--edge:#26343426}a,button,summary{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;border:none;background:none;padding:0}a:hover,button:hover,summary:hover,nav a.on{color:var(--red)}header{position:sticky;top:0;z-index:4;background:#f7f6f0f5;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:62px;border-bottom:1px solid var(--edge);font-size:13px}header a{font-weight:600}header button{color:var(--red)}.hero,main{width:min(1100px,90%);margin:auto}.hero{position:relative;isolation:isolate;min-height:370px;display:flex;align-items:center;overflow:hidden;margin-top:26px}.hero img{position:absolute;inset:0 0 0 auto;width:66%;height:100%;object-fit:contain;object-position:80% 55%;z-index:-1;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent 0%,black 60%)}.hero div{padding:40px 3%;width:60%}h1,h2{font-family:STSong,SimSun,serif;font-weight:500;line-height:1.3}h1{font-size:clamp(36px,4.6vw,66px);margin:15px 0;letter-spacing:.05em}h2{font-size:clamp(24px,3vw,38px);margin:8px 0 15px}.hero p{max-width:29em}.hero a{border-bottom:1px solid;padding-bottom:5px;margin-right:22px;font-size:14px;color:var(--red)}small,nav b,time{font:12px/1.6 Consolas,monospace;letter-spacing:.05em;color:var(--red)}main{display:grid;grid-template-columns:23% 70%;gap:7%;padding:45px 0}aside{align-self:start;position:sticky;top:98px}nav a{display:block;padding:10px 0;border-bottom:1px solid var(--edge);font-size:14px}nav b{margin-right:13px}aside p,.fine,figcaption{font-size:13px;color:#59635f}section{border-top:1px solid var(--edge);padding:24px 0 56px}article{min-width:0}figure{margin:22px 0;display:flex;flex-wrap:wrap;gap:8px}figure img{width:0;flex:1;object-fit:contain;max-height:245px;min-width:0}figcaption{width:100%;text-align:center}details{border-top:1px solid var(--edge)}summary{padding:13px 0;color:var(--red);font-size:14px}summary::marker{color:var(--red)}.msg{padding:18px 22px;overflow-wrap:anywhere}.ask{background:#efece4;border-left:2px solid var(--red)}.msg b{font-size:13px;color:var(--red)}.answer b{color:#435f65}.msg time{color:#65706f;margin-left:16px}.msg p{margin:6px 0 0;white-space:pre-wrap}.answer+.answer{border-top:1px dotted var(--edge)}pre{color:#2c4b54;background:#e9ede9;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Consolas,monospace}.msg h3{font-size:16px;margin:17px 0 4px}.msg table{font-size:13px;border-collapse:collapse;width:100%}td{padding:6px;border-bottom:1px solid var(--edge)}footer{border-top:1px solid var(--edge);padding:20px 0;display:flex;justify-content:space-between}#url{width:100%;font:13px monospace;padding:10px}
+@media(max-width:800px){main{display:block;padding-top:22px}aside{position:static;margin-bottom:26px}nav{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}nav a{font-size:12px}nav b{margin-right:5px}.hero{min-height:0;margin-top:5px}.hero div{width:100%;padding:26px 0}.hero img{width:65%;height:210px;object-fit:cover;object-position:91%;mask-image:linear-gradient(90deg,transparent,#000 66%)}.hero p{width:58%;font-size:13px}.hero a{font-size:12px;margin-right:12px}.msg{padding:14px 12px}body{font-size:14px}.fine{font-size:12px}header{height:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><a href="index.html">←　造物集</a><span>AI 创作记录</span><button id="copy">复制本页链接</button></header>
+<div class="hero" id="top"><img src="media/t1.webp" alt="燃灯塔层叠印章效果图"><div><small>VIBE CODING　 /　 3D</small><h1>塔影通州</h1><p>一座十三层的塔，从一组斗栱做起。<br>我与 Codex 从初模检查、构件重建，一路做到打印试样和网页拼装。</p><a href="#brief">读建模任务书 ↓</a><a href="index.html#assembly">看建模演示 ↗</a></div></div>
+<main><aside><nav><a href="#start"><b>01</b>初模与误差</a><a href="#brief"><b>02</b>原始任务书</a><a href="#part"><b>03</b>标准构件</a><a href="#edge"><b>04</b>斗栱改形</a><a href="#print"><b>05</b>打印与复切</a><a href="#motion"><b>06</b>网页交互</a></nav><p>2026 年 11 月至 12 月<br>12 条输入　/　29 条回复</p><button id="all">展开全部记录 ＋</button><input id="url" aria-label="当前页面链接" hidden readonly></aside>
+<article><p class="fine">以下为六段项目对话节选。各段按先后顺序保留文字输入和可见回复，省略工具日志、附件、本机路径和内部标识，统一了排版。标题、导读、配图与代码为后期整理。早期方案中的数量和尺寸随后有修订。</p>
+<section id="start"><small>01　 /　 11-27</small><h2>八面能否共用一个标准面？</h2><p>Tripo 初模给出了外形。我提出先做一个面，绕塔心复制八次。下面回复中的“三组斗栱、十一道瓦垄”是早期误判，下一段记录了纠正过程。</p><figure><img src="media/ring1.webp" alt="初模与误差 对比 1"><img src="media/ring4.webp" alt="初模与误差 对比 2"><img src="media/ring8.webp" alt="初模与误差 对比 3"><figcaption>单面、半圈与整层的阵列示意</figcaption></figure><div class="msg ask"><b>Prompt：</b><time>11-27 13:34</time><div style="white-space:pre-wrap">不行啊，实际查看tripo建模还是精准度很差，但是考虑到此建筑十分规整，素材基本上是做好一个元素复制粘贴到一个面，再旋转复制8次，能否建模</div></div><details open><summary>后续对话　/　2 条</summary><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">这个做法可行。我先看现有模型和实景资料，确定标准檐层里哪些能做成一个面旋转八份，哪些要放在共用角上。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">能。燃灯塔的标准檐层很适合按你说的做法重建：先做一个面，再绕塔心每隔 45° 阵列，共八份。 转角斗栱、斜脊和脊兽另外做一组，各角只放一次。这样相邻两面能共用同一道斜脊。
+
+我查了旧白模，里面每面排了 4 组斗栱、16 道瓦垄，和你后来定的 3 组平身斗栱、约 11 道瓦垄有出入。塔顶俯拍还能看出一个关键细节：每片坡面上的瓦垄从俯视看大致平行，沿坡面弯曲，在两侧斜脊处收口。这个排法可以直接用曲线和重复构件做出来。 标准檐层参考图 · 塔顶俯拍
+
+我建议按这个顺序做：
+
+1. 先建标准檐层。 沿用现在的 53.4 mm 接合面对边、14.66 mm 叠装节距。用 Rhino 做可编辑的八角主体、单面斗栱和瓦件、共用角件。第一轮给你一份 .3dm，配正视、俯视和两层叠合图，重点看构件比例和上下层是否碰撞。
+2. 标准层确认后再做塔基和塔顶。 塔基先建共用轮廓，再按各面做门窗差异。塔顶用实景定瓦坡和内收刹颈的剖面，再建八片瓦坡、两级外撇莲台和上方仰莲。
+3. 最后接回你定的磁吸接口。 13 层共用同一套榫槽、磁铁位和印片槽，装饰和接口在 Rhino 里分层，方便你自己改孔位。
+
+你确认这个拆法后，我先做一层完整的标准檐层给你看。</div></div></details></section><section id="brief"><small>02　 /　 11-27</small><h2>先检查网格，再决定怎么建</h2><p>我把目标写成一份逆向建模任务书，指定 Rhino Python 和 RhinoCommon。第一步先检查同一高度的瓦垄，八个面的峰数从 7 到 10 不等。任务书末尾沿用了当时粘贴的建议文字。</p><div class="msg ask"><b>Prompt：</b><time>11-27 14:34</time><div style="white-space:pre-wrap">实际上这个数据是错的，实际上是转角共用的两个斗拱加中间的两个独立斗拱，另外是16个屋檐←这是事实，也是例子，意思是需要重新确认特征，另外可以使用tripo生成的模型作为参考，但是实际上细节有问题
+
+<details><summary>燃灯塔逆向参数化建模任务　/　展开原文</summary>## 1. 项目背景
+
+我正在进行中国古建筑燃灯塔的三维建模，用于工业设计、文创产品开发及后续3D打印制造。
+
+目前已经拥有一个由 Tripo 生成的 STL 网格模型。该模型具有基本正确的建筑外观和整体比例，但是存在局部细节模糊、边缘不锐利、重复构件不一致、几何结构不规整等潜在问题。
+
+〔已隐去本机路径或附件〕
+
+我希望以该 STL 为几何参考，在 Rhino 中重新构建高质量、规则化、可编辑的三维模型，而不是简单地对原始网格进行平滑、细分或格式转换。
+
+<h3>2. 核心建模思路</h3>
+
+燃灯塔虽然具有较高的视觉复杂度，但其几何结构具有明显规律：
+
+- 八角形建筑平面及轴向对称关系。
+- 十三层密檐式塔身。
+- 大量重复出现的塔檐、斗拱、砖雕和其他装饰构件。
+- 不同高度的构件存在规律性的缩放和尺寸变化。
+- 局部构件可以通过旋转阵列、线性阵列、镜像、缩放和堆叠生成。
+
+不要将整个建筑视为一个复杂的自由形态雕塑，而应将其视为由多个可复用参数化构件组成的建筑系统。
+
+优先采用“构件建模—阵列复制—参数调整—整体装配”的方式降低建模复杂度。
+
+<h3>3. 第一阶段：原始 STL 分析</h3>
+
+首先读取并分析现有 STL 文件，不要立即开始完整重建。
+
+需要完成以下分析：
+
+- 网格面数、顶点数、包围盒尺寸、封闭性及几何有效性。
+- 模型中心轴、坐标方向和对称关系。
+- 水平截面及纵向截面提取。
+- 各层塔檐的高度、外轮廓、外挑距离和厚度。
+- 塔身不同高度的截面尺寸及收分规律。
+- 重复构件的数量、间距、位置和旋转角度。
+- 局部几何细节的保留价值。
+- 区分原始网格几何问题与 Rhino 显示问题。
+
+将分析结果整理为尺寸参数表、构件分类表和建筑结构树。
+
+不要假定每一层完全一致，应根据实际网格进行测量和判断。
+
+对于原始 STL 中无法可靠识别的细节，应明确标记，不要擅自将推测作为真实建筑结构。
+
+<h3>4. 第二阶段：模块化重建</h3>
+
+将建筑拆分为独立的建模模块：
+
+- 基座及台阶。
+- 下部主体塔身。
+- 门洞、佛龛及立面装饰。
+- 标准塔檐。
+- 斗拱及檐下重复构件。
+- 密檐层间连接结构。
+- 顶部塔檐及塔刹。
+- 特殊雕刻及不规则装饰。
+
+每个模块应具有独立的几何生成函数及尺寸参数。
+
+对于重复结构，优先生成单个高质量标准构件，再通过旋转、平移、缩放和阵列生成其他构件。
+
+对于高度相似但尺寸不同的构件，通过参数控制生成，不要逐个编写独立建模逻辑。
+
+<h3>5. 技术路线</h3>
+
+优先采用 Rhino Python + RhinoCommon API。
+
+根据实际需要使用：
+
+- NURBS 曲线及曲面。
+- Extrusion、Brep 实体。
+- 拉伸、旋转、扫掠、放样。
+- 布尔运算。
+- 截面提取和曲线拟合。
+- 旋转阵列及线性阵列。
+- Block 实例及可复用构件。
+
+对于规则几何，优先重建为原生 CAD 实体。
+
+对于不规则雕刻、浮雕等难以参数化重建的细节，允许保留原始高精度 Mesh，并与其他重建构件组合。
+
+避免直接使用 MeshToNurb 将所有三角面转换为独立 NURBS 曲面。
+
+避免不必要的网格减面、平滑和重新拓扑。
+
+<h3>6. 建模质量要求</h3>
+
+- 整体轮廓和比例尽可能贴近原始模型及参考照片。
+- 建筑层数及主要构件位置正确。
+- 重复构件具有一致的几何质量。
+- 建筑边缘、檐口和轮廓清晰。
+- 消除 AI 生成模型中的不合理变形和随机几何误差。
+- 模型按照建筑构件分类并组织图层。
+- 规则结构具有可修改的尺寸参数。
+- 控制模型复杂度、文件体积和运行性能。
+- 考虑后续 FDM 3D 打印及分件制造需求。
+
+不要盲目追求极高的面数。模型精细度应主要来自准确的几何结构，而不是网格密度。
+
+<h3>7. 执行与验证流程</h3>
+
+采用渐进式建模，不要一次性生成整个建筑。
+
+1. 检查运行环境并确认 Rhino API 的可调用方式。
+2. 分析原始 STL，提取几何参数。
+3. 建立整体结构框架和简化模型。
+4. 选择一个代表性塔檐或建筑构件进行精细化重建。
+5. 将该构件与原始 STL 进行位置、尺寸和外观对比。
+6. 验证模块化建模方法后，扩展到其他重复构件。
+7. 补充非重复结构和特殊细节。
+8. 检查模型有效性、封闭性、构件干涉和整体比例。
+9. 输出多视角预览并检查几何错误。
+
+每完成一个阶段，应保存独立版本，避免破坏原始文件。
+
+如果具有实际执行建模脚本的能力，应主动运行脚本、读取执行结果、检查错误并迭代修复，而不是仅提供未经验证的代码。
+
+<h3>8. 最终交付</h3>
+
+- Rhino 原生 3DM 模型。
+- 完整 Python 建模源代码。
+- 独立构件及尺寸参数配置文件。
+- 可用于制造的 STL / STEP 文件，其中网格细节单独保留为 STL。
+- 正视图、侧视图、俯视图及轴测预览图。
+- 原始模型与重建模型的差异说明。
+- 尚未解决的几何问题及需要人工修正的部分。
+
+请先从原始模型的分析开始，根据实际文件和参考资料确定详细建模方案，不要直接凭文字描述生成一座通用的中国古塔。
+
+<h3></h3>
+
+<h3>最关键的策略：先做好一个标准构件</h3>
+
+我不建议让 Astra 一次性生成整座燃灯塔，而是采用类似机械产品标准件库的思路。
+
+构件复用逻辑示意，非燃灯塔真实结构测绘。
+
+这样做还有一个额外的好处：如果 Astra 把某个斗拱、塔檐或装饰构件做错了，你只需要让它修改一个生成函数，其他所有对应构件就可以同步重新生成。
+
+不要把 Tripo 模型当成需要修复的最终模型，而是把它当成一份具有三维空间信息的参考图纸。
+
+另外，由于你的最终目标是多层印章文创，建议暂时将建筑外观重建与印章快拆、层间定位结构分开。先建立一套高质量的建筑母模型，再基于母模型衍生功能性产品版本，后续修改会方便很多。</details></div></div><details ><summary>后续对话　/　5 条</summary><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我会先分析你指定的 STL，核实它实际包含的部位、坐标方向、截面和重复节奏。上一版的“三组斗栱、十一道瓦垄”已撤回。建筑母模型和印章接口也会分成两个阶段处理。</div></div><div class="msg ask"><b>Prompt：</b><time>11-27 14:35</time><div style="white-space:pre-wrap">每面16个圆瓦当（对应瓦垄）</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">已确认每面数的是 16 个圆瓦当，对应 16 道瓦垄。指定 STL 有 1,964,650 个三角面，Z 向总高只有 17.53 mm，文件里是单层样件。我会实测这一层的八个面；十三道檐的逐层变化另用出版立面核对。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">在底部平直段切开后，八条边实测约为 20.14–25.40 mm；同一高度已能看出长短边差异。网格里还查到裸边和非流形边。我会把截线保存为可在 Rhino 里量取的曲线，并逐面列出网格中的凸起位置，方便和你确认的实物构件逐项比对。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">第一阶段已完成。你指定的 Tripo STL 包含一个完整的八面檐层。横切瓦坡后，八个面可辨的等高瓦垄峰数依次为 10、8、7、8、10、8、7、8。相邻面的差异直接存在于网格中，换用 Rhino 显示模式也会保留。
+
+建筑母模型的代表面已按你确认的特征记录：中间两组独立斗栱，左右两端各有一组与邻面共用的转角科，每面 16 个圆瓦当对应 16 道瓦垄。这样整圈共有 16 组平身斗栱、8 组转角科。滴水和方椽头仍需各自核数。
+
+<table><tr><td>单层 STL 实测项</td><td>结果</td></tr><tr><td>包围盒 X × Y × Z</td><td>65.65 × 65.88 × 17.53 mm</td></tr><tr><td>三角面 / 去重顶点</td><td>1,964,650 / 983,537</td></tr><tr><td>同一底部截面的八边边长</td><td>20.14–25.40 mm</td></tr><tr><td>八面檐口相对墙身的单侧出挑估读</td><td>6.88–7.21 mm</td></tr><tr><td>裸边 / 三面及以上共用的边</td><td>5,145 / 2,324</td></tr></table>
+当前网格开放，并含重复面和零面积面。本轮验证了拓扑与截面，尚未穷举三角面自交。十三道檐的标高、投影宽和收分已从出版立面单独列入报告；逐层出挑和构造厚度仍待补证。
+
+阶段文件
+
+- 原网格分析报告，含八面测量、瓦垄横剖、实拍对照、建筑结构树和重建方案
+- Rhino 实测截线 3DM，含 20 道水平截面、4 道纵剖，254 条曲线已回读验证
+- 尺寸参数表 · 构件分类表 · 原网格四视图 · 测量与出图 Python 源码
+
+下一阶段建议先做一组平身斗栱。 本机 Rhino 8 已实际运行 Python 并验证 RhinoCommon 可生成有效 NURBS 曲线。我会用 B5 定它在整面的位置，用 B6 定正面轮廓、凹口和逐跳出挑，再把第一版实体与实拍、STL 纵剖并排给你审。请确认是否从这个单件开始。</div></div></details><details><summary>工程代码节选　/　1 段</summary><small>Python　/　截面寻峰</small><pre>def repeats(z,angle,t):
+    curve=median_filter(outer_trace(near(z),angle,t),3)
+    peaks,_=find_peaks(curve,prominence=.4,distance=max(1,round(.6/(t[1]-t[0]))))
+    return t[peaks]</pre></details></section><section id="part"><small>03　 /　 11-27</small><h2>先验证一组平身斗栱</h2><p>初版由十个可编辑实体组成。对照实景照片和网格纵剖，先核对出跳和承托位置，再扩展到整面。下方代码取自后续标准面和 v30 手改版本。</p><div class="msg ask"><b>Prompt：</b><time>11-27 14:54</time><div style="white-space:pre-wrap">确认</div></div><details ><summary>后续对话　/　3 条</summary><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我开始建一组平身斗栱。先从 B5、B6 核对它在正面和侧面的形状，再用 RhinoCommon 建可编辑实体，并把它与实拍和 STL 纵剖放在一起审查。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">实拍里能读到横栱两端的承托空档，以及栱头逐级向外探出的轮廓。我已按两级出跳做了原型；照片没有标尺，所以进深和墙内搭接会保留为可调参数。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">已完成燃灯塔单组平身斗栱 v1。Rhino 文件含 10 个可独立编辑的封闭实体，整组布尔并集也通过了封闭性和几何有效性检查。原型尺寸为 5.40 × 2.88 × 4.27 mm，依次为沿面宽、含埋入深度和高度。
+
+按 B6 和斜仰视实拍，原型采用两级向外出跳，并保留横栱两翼下的空档。顶承托最外伸 2.49 mm，比对齐后的 Tripo 纵剖约多 0.63 mm。出跳进深、翼端承托和墙内搭接是这版的估读尺寸，整面装配时再核。
+
+Rhino 3DM · 参数 JSON · Rhino Python 源码 · 建模与核验说明
+
+〔已隐去本机路径或附件〕
+
+请先看图里正视的两翼空档和侧视的出跳深度。确认单件后，再把两组平身斗栱排进一个标准面，与两端共用转角科核对。</div></div></details><details><summary>工程代码节选　/　3 段</summary><small>建筑标准面　/　计算瓦列中心</small><pre>    n=cfg[&quot;tile_count&quot;]
+    xmax=lip*k-cfg[&quot;first_tile_center_margin_mm&quot;]
+    pitch=2*xmax/(n-1)
+    centers=[-xmax+i*pitch for i in range(n)]</pre><small>v30　/　每次旋转 45°</small><pre>def turn(i):
+    return G.Transform.Rotation(i * math.pi / 4, G.Vector3d.ZAxis, G.Point3d.Origin)</pre><small>v30　/　检查上下层干涉</small><pre>def check_stack(face, corner):
+    rings = [boxed(rotate_rows(face,i)+rotate_rows(corner,i)) for i in range(8)]
+    selected=[r for r in boxed(face+corner) if r[3].Min.Z+PITCH &lt; 9.40]
+    upper=[(n,l,moved(g,shift(PITCH)),moved_box(b,PITCH)) for n,l,g,b in selected]
+    lower=[r for ring in rings for r in ring if r[3].Max.Z&gt;7.88+TOL]
+    result=collisions(upper,lower)
+    assert not result, result
+    return len(upper)*len(lower)</pre></details></section><section id="edge"><small>04　 /　 11-28</small><h2>照片里的折线</h2><p>我在参考图上标出下缘的转折，要求把圆角改成斜平面。看不到的背面，仍然保留估算说明。</p><figure><img src="media/m0.webp" alt="斗栱改形 对比 1"><img src="media/m1.webp" alt="斗栱改形 对比 2"><img src="media/m2.webp" alt="斗栱改形 对比 3"><figcaption>v11 截面拉伸　 /　 v12 端部圆角　 /　 v14 折棱与棱台</figcaption></figure><div class="msg ask"><b>Prompt：</b><time>11-28 16:17</time><div style="white-space:pre-wrap">现在处理的是，不能靠仅仅拉伸的部分
+③不是倒圆角，而是一条折线，底部实际上是倒直角梯形
+另外别的斗拱实际上也是棱台，查看图片进行确认</div></div><details ><summary>后续对话　/　3 条</summary><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我先对照不同角度的原照，核对上出头③底下的折面，以及侧边承托是否在宽度、进深两个方向都收分。看清这些以后，再决定哪些部位要从等截面拉伸改成棱台。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">斜仰照里，③的端面下方能看到一段斜面；两排⑤的亮面和侧面交界也显示出肩部收分。试样会把③底部改成单一斜平面，并给六处⑤加上进深方向的收分。照片看不清背面，进深先作为试配量。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">对照 S15 和 B6 后，已完成 v14 试样。斜仰照能看见上出头③的下棱，以及两排⑤承托肩部的斜边。模型做了两处对应调整：
+
+- 上出头③的底部改为一块斜平面。沿中轴切开，端部轮廓是倒直角梯形。
+- 六处⑤承托的外露肩部改为棱台，宽度和进深同时收分。照片遮住了背面，进深收分暂取 0.17 mm。
+
+Rhino 回读确认每组仍是一个封闭实体，裸边为 0。单檐角试配未发现体积干涉。
+
+独立斗栱 v14 3DM · 单檐角试配 3DM
+
+实拍标注与 v14 的③、⑤侧剖对照</div></div></details></section><section id="print"><small>05　 /　 12-02</small><h2>倒过来，哪里先触板？</h2><p>我猜小立像会挡住底面。检查分件后发现，真正先触板的是红枋端头。接着我们又检查了人物头部的挤出路径。以下结果来自切片和模型检查。</p><figure><img src="media/m12.webp" alt="打印与复切 对比 1"><img src="media/m13.webp" alt="打印与复切 对比 2"><figcaption>细根立像与贴壁浅浮雕的对照</figcaption></figure><div class="msg ask"><b>Prompt：</b><time>12-02 18:38</time><div style="white-space:pre-wrap">还有，拆出来的斗拱，能不能做成不需要支撑的</div></div><details ><summary>后续对话　/　17 条</summary><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我先检查 v38B 的四分之一斗栱带。上垫带朝下有机会把斗栱逐级收小的形状变成顺着打印的台阶，得先看实际 STL 每层有没有悬空起印。</div></div><div class="msg ask"><b>Prompt：</b><time>12-02 18:41</time><div style="white-space:pre-wrap">如果上下颠倒打印，正好是类似金字塔形，但是小立像会妨碍</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">倒置的方向可行，但现有 STL 会先从角部两个小凸起起印，到约 1.9 mm 高才突然展开整条垫带。我也核对了分件，檐角人物已经在屋檐件上，妨碍斗栱贴床的是连在斗栱上的红枋端头。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">可以往免支撑做。 斗栱倒过来，让上垫带贴打印板，主体就会从宽到窄逐级收小。
+
+我核对了 v38B 分件。檐角小立像已经留在屋檐件上，真正挡住斗栱贴床的是每个檐角两侧的红枋端头。它们比垫带高约 1.9 mm。原 STL 倒置后会先从这些小凸起起印，随后突然展开整条垫带。我用 0.2 mm 喷嘴、0.08 mm 层高关闭支撑切了一遍，切片器也报了悬空警告。
+
+我建议先试一段四分之一斗栱：
+
+1. 红枋端头并到屋檐红木件上，保持原装配位置。这样也能跟红木件一起喷红，少两处手涂。
+2. 把斗栱上垫带的胶合面整理成同一平面，倒置贴床。仿真截面显示，光处理贴床面后还有几处台阶悬挑。若落在胶合背面，就用短斜面过渡，保留外露轮廓。
+3. 先验一段，再扩到四段。关闭支撑逐层看切片，确认没有悬空起印，再检查红枋、角科和屋檐能否按原位装合。
+
+目前验证的是原件直接倒置会悬空。分件调整后的免支撑效果还要靠切片和试打确认。</div></div><div class="msg ask"><b>Prompt：</b><time>12-02 18:45</time><div style="white-space:pre-wrap">确认</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我先做一段四分之一试件，把红枋端头移到屋檐件，再把斗栱胶合面整理成可倒置贴床的平面。会用原来的 0.2 mm 喷嘴配置核对无支撑切片，也会检查两件能否按原位合上。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">上垫带已经能整面贴床。切片器对两版试件都没有报悬空，但只修平胶合面的版本仍有一处约 1 mm 的檐下悬挑。我在对应横栱背后加了短斜坡，正在复核斜坡版的逐层路径和两件的胶合位置。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">v38B 四分之一斗栱试件已做好，倒置切片通过。 上垫带整面贴床，横栱背后加了短斜坡。红枋端头保持原位、并入屋檐件，可随屋檐红色部分一起喷涂。檐角小立像留在原位。
+
+- 斗栱试印 3MF 已摆好方向，使用 A1 mini、0.2 mm 喷嘴、0.08 mm 层高，关闭支撑，保留 3 mm 外侧附着边。
+- 配套 STL 和装配说明 内含倒置斗栱和对应的屋檐试配件。
+
+斗栱共切出 71 层，未发现孤立起印路径。两件按原位装合，取样未检出体积重叠。局部短悬挑的表面质量和胶合贴合度还需实打确认，这次先交四分之一试件。
+
+v38B 斗栱原位装合、分件和倒置贴床预览</div></div><div class="msg ask"><b>Prompt：</b><time>12-02 18:55</time><div style="white-space:pre-wrap">红枋和雕像太小了打印不出来，怎么办</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我先查 v38B 试件里红枋和小立像的实际尺寸，再看切片有没有丢掉它们的细笔画。这样能判断该加宽轮廓、补厚根部，还是改成贴着屋檐打印。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">建议把雕像做成贴壁浅浮雕，把红枋改成粗根、圆头的短实体。 现有件最容易丢的是头顶和细根，直接等比放大会挤掉红枋与雕像之间的分色缝。
+
+我用原来的 0.2 mm 喷嘴、0.08 mm 层高复切了屋檐试件。檐角人物的头颈只有约 0.4–0.5 mm 宽，头顶最后约 0.5 mm 的轮廓内没有挤出路径。墙下小立像的头部更窄，约 0.3–0.4 mm。红枋切片里有路径，但顶部进深只剩约 0.45–0.65 mm，和人物最近又只隔约 0.13 mm，成品很难读清两件的轮廓。
+
+<table><tr><td>部位</td><td>建议试样</td></tr><tr><td>两侧红枋</td><td>圆头加宽到约 1.6 mm，背面补厚并接入红色檐木。加宽量放到远离人物的一侧，人物旁留约 0.45 mm 的分色槽。</td></tr><tr><td>檐角人物</td><td>保留头、肩、身三段剪影，头颈最窄处加到 0.8–0.9 mm，背面贴住角梁，正面留出浮雕轮廓。</td></tr><tr><td>墙下小立像</td><td>合并手臂和衣褶，整体加宽到约 1.5 mm，头部约 0.7–0.8 mm。高度先沿用现版，避免挤占上下层搭接空间。</td></tr></table>
+先做一块包含完整檐角和一枚完整墙下小立像的短试件。切片逐层确认头顶有路径、分色槽仍然打开，再用实打决定是否扩到整圈。</div></div><div class="msg ask"><b>Prompt：</b><time>12-02 19:01</time><div style="white-space:pre-wrap">你怎么切片的，切完片怎么看（好强）</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我用的是 Bambu Studio 的切片引擎，再逐层检查它生成的走线。我把上次检查的屋檐试件存成一份可打开的预览工程，你可以直接拖到红枋和人物所在的层看。</div></div><div class="msg ask"><b>Prompt：</b><time>12-02 19:02</time><div style="white-space:pre-wrap">建议把雕像做成贴壁浅浮雕，把红枋改成粗根、圆头的短实体。  确认</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">我先改一个完整檐角和相邻的墙下小立像。新件会沿用现版装配位置，我会一起交付试印 STL 和能拖动滑条逐层查看的 3MF。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">几何已经成形。檐角人物的头部顺着角梁背面往外露，两侧红枋也让开了分色槽。现在用同一套设置切新旧试件，重点看以前消失的头顶有没有实际走线。</div></div><div class="msg answer"><b>Codex</b><time></time><div style="white-space:pre-wrap">v38B 单角试件已做好。 檐角人物和两枚墙下小立像改成了贴壁浅浮雕。两侧红枋加粗根部、保留圆头，并略向外移，给人物留出手涂分色的槽。
+
+用同一套 0.2 mm 喷嘴、0.08 mm 层高设置复切后，新版檐角人物的头部连续 7 层都有挤出走线。屋檐试件启用了树状支撑，与现有免支撑斗栱按原位试配，取样未检出重叠。去支撑后的细节还需实打确认。
+
+- Bambu Studio 切片预览 3MF 打开后进入「预览」，把右侧层高滑条拖到 Z = 10.26 mm，就能看到图里对照的头部走线。
+- 单角试印 STL
+
+红枋和浅浮雕改前、改后及同层挤出走线</div></div></details></section><section id="motion"><small>06　 /　 12-20</small><h2>在旁边再搭一座塔</h2><p>我希望拆出的塔层也能互相吸附。这里保留了从拖动手感到窄屏堆叠问题的测试反馈。网页用简化运动模拟磁吸。</p><div class="msg ask"><b>Prompt：</b><time>12-20 22:05</time><div style="white-space:pre-wrap">可以，但是太基础了。我希望拖动时有一点物理、有一点惯性。
+
+并不是只要拖到原位才能吸附，每一节和每一节也可以吸附，也可以拆出来放边上，要有这种感觉。</div></div><details ><summary>后续对话　/　5 条</summary><div class="msg answer"><b>Codex</b><time>12-20 22:05</time><div style="white-space:pre-wrap">我会把交互改成更像桌面上玩积木的感觉。先检查现有拖动逻辑，再让檐层能在旁边自由叠放、整组移动，松手后带一点惯性，靠近其他檐层时也能吸住。</div></div><div class="msg answer"><b>Codex</b><time>12-20 22:06</time><div style="white-space:pre-wrap">我会做两种摆法。默认松手后构件会下落、碰到桌面后滑一点再停，关掉重力就能把零件留在画面任意位置。侧边叠好的小塔，拖最底层能整组搬走，拖上层可以再拆开。</div></div><div class="msg answer"><b>Codex</b><time>12-20 22:09</time><div style="white-space:pre-wrap">已经实测把第七层放到右侧桌面，再把第八层叠上去，拖底层时两层能一起移动。接下来我会检查快速甩动、从侧塔重新拆件和手机窄屏堆叠，尤其是零件落到边缘时会不会互相穿过去。</div></div><div class="msg answer"><b>Codex</b><time>12-20 22:11</time><div style="white-space:pre-wrap">我发现一个边界情况：在手机宽度下，全部展开后再打开重力，有时一层会被挤到另一侧。我会调整同时下落时的碰撞顺序，让同一列的檐层优先在本列叠起来。</div></div><div class="msg answer"><b>Codex</b><time>12-20 22:12</time><div style="white-space:pre-wrap">做好了，这版更接近可以自由拆装的桌面玩具。
+
+打开第二版｜自由磁吸体验　下载离线版
+
+自由拼装效果
+
+- 惯性拖动：快速拖动时略微倾斜，松手后继续滑动、减速。
+- 自由磁吸：任意檐层之间均可吸合，支持重新排列。
+- 独立堆叠：可以在旁边重新搭一座小塔。
+- 整组搬动：拖动侧塔底层，整组一起移动。
+- 重力开关：开启时自然下落，关闭时可以自由悬停。
+
+已测试连续堆叠、整组移动、再次拆分和手机触控。目前采用简化物理模拟，尚未实现完整的三维刚体碰撞。
+
+建议先打开重力，试试把塔一层层搬到旁边。</div></div></details><details><summary>工程代码节选　/　1 段</summary><small>viewer.js　/　松手速度与倾斜</small><pre> function release(g,vx,vz){
+ g.mode=&#x27;flight&#x27;;g.vx=clamp(vx,-310,310);g.vz=clamp(vz,-260,260)
+ g.roll=clamp(-g.vx*.00028,-.07,.07)
+ }</pre></details><a href="index.html" style="display:inline-block;margin-top:22px;color:var(--red)">试一试自由拼装 ↗</a></section>
+<footer><a href="index.html">返回作品集</a><a href="#top">回到顶部 ↑</a></footer></article></main>
+<script>
+const q=s=>document.querySelector(s),items=[...document.querySelectorAll('details')],links=[...document.querySelectorAll('nav a')]
+function label(){q('#all').textContent=items.every(x=>x.open)?'收起全部记录 −':'展开全部记录 ＋'}
+items.forEach(d=>d.ontoggle=label)
+q('#all').onclick=()=>{const open=!items.every(x=>x.open);items.forEach(d=>d.open=open);label()}
+function openBrief(){if(location.hash==='#brief')q('#brief .ask details').open=true}
+window.addEventListener('hashchange',openBrief);openBrief()
+function highlight(){let i=links.filter(a=>q(a.hash).getBoundingClientRect().top<innerHeight*.42).length-1;links.forEach((a,j)=>a.classList.toggle('on',j===Math.max(0,i)))}
+onscroll=highlight;highlight()
+function copyLabel(){q('#copy').textContent=location.protocol==='file:'?'复制待发布链接':'复制本页链接'}
+copyLabel()
+q('#copy').onclick=async function(){const u=location.protocol==='file:'?'https://doufutangvgood.github.io/zaowuji/prompts.html':location.href.split('#')[0];try{await navigator.clipboard.writeText(u);this.textContent=location.protocol==='file:'?'已复制待发布地址':'已复制链接'}catch{const x=q('#url');x.hidden=false;x.value=u;x.focus();x.select();this.textContent='请复制选中地址'}setTimeout(copyLabel,3000)}
+</script></html>

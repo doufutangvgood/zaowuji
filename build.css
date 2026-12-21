@@ -33,3 +33,5 @@
 @media(min-width:851px) and (min-height:661px){#livecode pre{height:126px}}
 @media(max-width:850px){.bench canvas{top:7%;height:76%}.assembler .intro p{line-height:1.5}}
 @media(max-width:850px) and (min-height:541px){.assembler .panel,.panel:has(.miniature){padding-top:14px}.panel:has(.miniature) .art{flex:1}.assembler .intro,.panel:has(.miniature) .intro{flex:none}.assembler .art{min-height:0}}
+
+.recordsLink{display:inline-block;text-decoration:none;line-height:1.7}.recordsLink:hover{color:var(--ink)}

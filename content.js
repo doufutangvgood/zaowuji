@@ -157,6 +157,7 @@ const pages=toc.map((g,j)=>{
  if(j===6){el.insertAdjacentHTML('beforeend',mkCode(3,'viewer.js　147–150'));btn(el,'回到整塔试拼  ↗',()=>{go(0);detailTo(0,0)}).className='jump'}
  })
  }
+ if(j===toc.length-1)page.querySelectorAll('.intro').forEach(el=>el.insertAdjacentHTML('beforeend','<a class="jump recordsLink" href="prompts.html">塔影通州 · AI 创作记录 ↗</a>'))
  const tabs=document.createElement('div');tabs.className='details'
  g.items.forEach((s,i)=>btn(tabs,s.tab,()=>detailTo(j,i)))
  page.append(tabs);tabs.hidden=g.items.length<2
@@ -214,7 +215,7 @@ document.querySelectorAll('.reel').forEach(el=>{
 })
 setInterval(()=>{if(!document.hidden&&!light.open&&!drawer.open)reels.forEach(fn=>fn(performance.now()))},110)
 $('#directory').onclick=()=>{
- article.innerHTML='<small>SELECTED WORKS</small><h2>作品目录</h2>'
+ article.innerHTML='<small>SELECTED WORKS</small><h2>作品目录</h2><a class="jump recordsLink" href="prompts.html">塔影通州 · AI 创作记录 ↗</a>'
  toc.forEach((g,j)=>{if(!j||g.p!==toc[j-1].p){let sub=document.createElement('small');sub.textContent=works[g.p];article.append(sub)}btn(article,pad(j+1)+'　　 '+g.title,()=>{drawer.close();go(j)})});drawer.showModal()
 }
 $('#notes').onclick=()=>{
