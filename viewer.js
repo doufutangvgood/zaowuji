@@ -24,16 +24,18 @@ async function start(){
  material=int(pos.w);
  }`)
  shader(gl.FRAGMENT_SHADER,`precision highp float;
- in vec3 point;flat in int material;out vec4 color;uniform vec2 flags;
+ in vec3 point;flat in int material;out vec4 color;uniform vec2 flags;uniform bool finial;uniform bool eaveShell;
  void main(){
  vec3 n=normalize(cross(dFdx(point),dFdy(point)));
- vec3 base=vec3(.34,.46,.51);
- if(material==1)base=vec3(.84,.20,.10);
- if(material==2)base=vec3(.84,.81,.74);
+ vec3 base=vec3(.49,.555,.635);
+ if(material==1)base=vec3(.61,.105,.155);
+ if(material==2)base=eaveShell?vec3(.61,.105,.155):vec3(.84,.81,.74);
  if(material==3)base=vec3(.95,.89,.77);
- if(material==5)base=vec3(.98,.84,.67);if(material==4)base=vec3(.72,.54,.31);
- float l=.53+.47*max(0.,dot(n,normalize(vec3(-.55,.85,.42))))+.14*n.y;
- color=vec4(mix(base*l+vec3(.045),vec3(.99,.63,.27),flags.y),flags.x);
+ if(material==5)base=vec3(.98,.84,.67);if(material==4)base=finial?vec3(.74,.785,.835):vec3(.72,.54,.31);
+ float l=.59+.41*max(0.,dot(n,normalize(vec3(-.55,.85,.42))))+.105*n.y;
+ vec3 lit=base*l+vec3(.035,.04,.048);
+ if(material==3||(material==2&&!eaveShell))lit=base*(.53+.47*max(0.,dot(n,normalize(vec3(-.55,.85,.42))))+.14*n.y)+vec3(.045);
+ color=vec4(mix(lit,vec3(.99,.63,.27),flags.y),flags.x);
  }`)
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program)
  for(const src of packed){
@@ -42,8 +44,8 @@ async function start(){
  }
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER);gl.clearColor(0,0,0,0)
  const loc=s=>gl.getUniformLocation(program,s)
- const m=loc('model'),v=loc('view'),o=loc('offset'),f=loc('flags')
- function mesh(id,z,a=yaw,sign=1){const [vao,n]=meshes[id];gl.bindVertexArray(vao);gl.uniform4f(m,Math.cos(a),Math.sin(a),z-focus,sign);gl.drawArrays(gl.TRIANGLES,0,n)}
+ const m=loc('model'),v=loc('view'),o=loc('offset'),f=loc('flags'),finialLoc=loc('finial'),shellLoc=loc('eaveShell')
+ function mesh(id,z,a=yaw,sign=1){const [vao,n]=meshes[id];gl.uniform1i(finialLoc,id===6?1:0);gl.uniform1i(shellLoc,id===1||id===2||id===4?1:0);gl.bindVertexArray(vao);gl.uniform4f(m,Math.cos(a),Math.sin(a),z-focus,sign);gl.drawArrays(gl.TRIANGLES,0,n)}
  // Heights and pitch from the v38B assembly, in model millimetres.
  const STEP=14.13333, BASE=88.033, ROOF=13, R=42
  const shadow=$('#shadows'),ctx=shadow.getContext('2d')

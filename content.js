@@ -1,4 +1,4 @@
-﻿const $=s=>document.querySelector(s)
+const $=s=>document.querySelector(s)
 const icons={
 grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 play:'M6 3l14 9-14 9Z',pause:'M8 5v14M16 5v14',
@@ -102,6 +102,33 @@ const toc=[
  group(3,'折叠镜头支架',[pg(3,0,'造型'),pg(3,1,'方案选择')]),
  group(3,'支架与机头试装',[pg(3,2,'支架结构'),pg(3,3,'实物试装')])]
 
+const rawStart='不行啊，实际查看tripo建模还是精准度很差，但是考虑到此建筑十分规整，素材基本上是做好一个元素复制粘贴到一个面，再旋转复制8次，能否建模'
+const rawBuild='对于重复结构，优先生成单个高质量标准构件，再通过旋转、平移、缩放和阵列生成其他构件。'
+const rawPlay='并不是只要拖到原位才能吸附，每一节和每一节也可以吸附，也可以拆出来放边上，要有这种感觉。'
+const before=toc[1].items[0]
+before.h='八个面，四种瓦垄数'
+before.desc='同一高度横切 Tripo 初模，八面依次读出 10、8、7、8、10、8、7、8 个峰。我决定重做一个标准面。'
+before.quote=rawStart
+before.note='峰数来自网格截面，不代表真塔瓦数。初模底部同截面边长为 20.14 至 25.40 mm。左右按相近画幅展示。'
+toc[1].title=before.h
+const sample='<div class="bench"><canvas id="build3d" aria-label="拖动旋转第七道檐"></canvas><div class="readout"></div><div class="rail3"><button id="run3" aria-label="暂停">Ⅱ</button><input id="track3" type="range" min="0" max="1700" value="0" aria-label="建模演示进度"><button id="rewind3" aria-label="重播">↺</button></div></div>'
+const stageInfo=[
+ ['排瓦','先做一面','用檐口两端的留量确定首尾位置，再把 16 道瓦的中心均匀排开。','建筑标准面.py　262–265'],
+ ['阵列','每次旋转 45°','每面两组平身斗栱。转角由相邻两面共用，合围后共 16 组平身斗栱、8 组转角科。','v30 手改标准面.py　42–43'],
+ ['叠装','再叠一层','按 10.60 mm 节距试叠。原脚本筛出相邻层可能接触的构件，再检查相交。','v30 手改标准面.py　183–190']
+]
+toc.splice(2,0,group(0,'一面如何变成一层',stageInfo.map((a,i)=>item(a[0],a[1],a[2],i?'':sample,rawBuild,'我指定 Rhino Python 和 RhinoCommon，先重建平身斗栱，再组合第七道檐。v30 沿用我在 3DM 中手改的标准面，保留靠墙红枋和瓦坡下补料。','以 v30 十六瓦打印样段裁取扇区并轻量化，按原脚本重演。排瓦为顺序显现，接缝为示意，浏览器不运行 Rhino 或重算碰撞。'))))
+toc[4].items.unshift(toc[3].items.splice(1,1)[0])
+Object.assign(toc[4].items[0],{h:'从十六道瓦减到十道',desc:'母模每面 16 道瓦。先减到 12 道试印，再比较下方三版，选了中间的 10 道。图中标出最短端瓦的水平投影。',quote:'我觉得可以适当抛弃细节放大细节，比如删减屋檐瓦片 橼头 等数量，脊兽，然后放大'})
+toc[4].items[1].why='我提出倒置打印，原以为小立像会挡住底面。Codex 查到真正先触板的是高出垫带约 1.9 mm 的红枋端头。将它并入檐壳、修平垫带并加短斜坡后，四段斗栱倒置通过免支撑切片。檐壳仍需树状支撑。'
+toc[4].items.push(toc[3].items.pop())
+const core=toc[1].items.pop()
+Object.assign(core,{tab:'换片',h:'把印片藏进塔檐',desc:'握住塔檐，旋开内芯，取出印片。换片后反向旋紧，塔檐仍能叠回原位。',quote:'不应该是凸点，而是止退峰，先用可视化工具',why:'早期脚本试过短转约 30° 的卡扣。实物采用我手工制作的 33 号内芯。',note:'网页动画只演示解锁顺序，角度和吸力为示意。'})
+toc[5].items.unshift(core)
+toc.splice(6,0,group(0,'塔旁也能拼装',[item('松手与吸附','塔旁也能拼装','拖出一层，松手后它会滑行一小段。把另一层移到它上方，两层就能在塔旁叠起来。','<div class="bench miniature"><canvas id="motion3" aria-label="塔旁叠装示意"></canvas><div class="readout">松手　 /　 滑行　 /　 吸合</div></div>',rawPlay,'我要求每层都能成为新的拼装起点。Codex 让松手速度决定滑行方向，接触时再判断能否并入另一组。','此页用 v30 样段重演动作。首页可自由拖动实际网页模型，吸力不代表实物磁力。')]))
+const mkCode=(i,cap)=>'<div class="snippet"><small>'+cap+'</small><pre>'+excerpts[i].replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></div>'
+
+
 let active=0,exitFilm=()=>{},showFilm=()=>{},lock=0,gesture=null
 const flow=$('#flow'),drawer=$('#drawer'),article=$('article'),light=$('#lightbox')
 const btn=(host,label,fn)=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;host.append(b);return b}
@@ -112,13 +139,27 @@ const pages=toc.map((g,j)=>{
  const page=j?document.createElement('section'):$('#workbench')
  if(j){
  page.className='read'
- page.innerHTML=g.items.map((detail,m)=>'<div class="panel '+(detail.art.includes('triplet')?'gridshot':'')+'" '+(m?'hidden':'')+'><div class="intro"><small>'+works[g.p]+'　 /　'+pad(j-workStart(g.p)+1)+'</small><h2>'+detail.h+'</h2><p>'+detail.desc+'</p></div><div class="art">'+detail.art+'</div></div>').join('')
+ page.innerHTML=(j===2?g.items.slice(0,1):g.items).map((detail,m)=>'<div class="panel '+(detail.art.includes('triplet')?'gridshot':'')+'" '+(m?'hidden':'')+'><div class="intro"><small>'+works[g.p]+'　 /　'+pad(j-workStart(g.p)+1)+'</small><h2>'+detail.h+'</h2><p>'+detail.desc+'</p></div><div class="art">'+detail.art+'</div></div>').join('')
  flow.append(page)
  }
- if(j===1){let link=btn(page.querySelectorAll('.intro')[2],'查看握桥拆解  ↗',()=>{go(0);detailTo(0,1)});link.className='jump'}
+ if(j===2)page.classList.add('assembler')
+ if(j===5){let link=btn(page.querySelectorAll('.intro')[0],'查看握桥拆解  ↗',()=>{go(0);detailTo(0,1)});link.className='jump'}
+ if(j>0&&j<=6){
+ page.querySelectorAll('.intro').forEach((el,k)=>{
+ let d=g.items[k],quote=d.quote
+ if(j===1&&!k)quote='首先读取并分析现有 STL 文件，不要立即开始完整重建。'
+ if(j===2)quote='优先采用“构件建模—阵列复制—参数调整—整体装配”的方式降低建模复杂度。'
+ if(j===6)quote='每一节和每一节也可以吸附，也可以拆出来放边上'
+ if(quote&&(!k||j===4)){
+ let b=btn(el,'Prompt：'+quote,()=>$('#notes').click());b.className='prompt3';b.title='查看原始指令与执行记录'
+ }
+ if(j===2)el.insertAdjacentHTML('beforeend','<div id="livecode"></div><small class="foot3">RhinoCommon　/　v30 样段演示　·　拖动旋转</small>')
+ if(j===6){el.insertAdjacentHTML('beforeend',mkCode(3,'viewer.js　147–150'));btn(el,'回到整塔试拼  ↗',()=>{go(0);detailTo(0,0)}).className='jump'}
+ })
+ }
  const tabs=document.createElement('div');tabs.className='details'
  g.items.forEach((s,i)=>btn(tabs,s.tab,()=>detailTo(j,i)))
- page.append(tabs)
+ page.append(tabs);tabs.hidden=g.items.length<2
  page.setAttribute('aria-label',g.title)
  return page
 })
@@ -130,7 +171,7 @@ function navUpdate(){
  $('#workbench').classList.toggle('playing',movie)
  for(const [id,dx] of [['#prev',-1],['#next',1]]){
  let b=$(id),title=g.items[(ix+dx+g.items.length)%g.items.length].tab
- b.title=title;b.setAttribute('aria-label',(dx===1?'下一个细节':'上一个细节')+' · '+title);b.dataset.label=title
+ b.hidden=g.items.length<2;b.title=title;b.setAttribute('aria-label',(dx===1?'下一个细节':'上一个细节')+' · '+title);b.dataset.label=title
  }
  $('#count').textContent=pad(active+1)+'　/　'+pad(toc.length)
  $('#down').textContent=active===toc.length-1?'回到开头':(toc[active+1].p!==g.p?'下一作品　':'')+toc[active+1].title
@@ -140,6 +181,7 @@ function navUpdate(){
 }
 function detailTo(j,i,dir=0){
  let g=toc[j],prev=g.i;g.i=(i+g.items.length)%g.items.length
+ if(j===2){window.seekStage?.(g.i);navUpdate();return}
  if(!j){if(g.i)showFilm(g.i===2?13:7);else exitFilm()}
  else pages[j].querySelectorAll('.panel').forEach((s,k)=>{
  s.hidden=k!==g.i
@@ -180,7 +222,11 @@ $('#notes').onclick=()=>{
  const quote=d.quote??(!active?info[3]:'')
  const why=d.why||g.items[0].why||info[4]
  const note=d.note||(!active||g.p===2?info[5]:'')
- article.innerHTML='<small>AI 协作　/　CODEX</small><h2>'+(d.h||g.title)+'</h2>'+(quote?'<small>原始指令节选</small><blockquote>“'+quote+'”</blockquote>':'')+'<p>'+why+'</p>'+(note?'<small>展示说明</small><p>'+note+'</p>':'');drawer.showModal()
+ article.innerHTML='<small>AI 协作　/　CODEX</small><h2>'+(d.h||g.title)+'</h2>'+(quote?'<small>原始指令节选</small><blockquote>Prompt：'+quote+'</blockquote>':'')+'<p>'+why+'</p>'+(note?'<small>展示说明</small><p>'+note+'</p>':'')
+ if(active===1&&!g.i)article.innerHTML+='<small>原始任务书节选　/　11 月 27 日</small><blockquote>Prompt：首先读取并分析现有 STL 文件，不要立即开始完整重建。<br><br>Prompt：对于原始 STL 中无法可靠识别的细节，应明确标记，不要擅自将推测作为真实建筑结构。</blockquote>'+mkCode(4,'截面寻峰　/　Python + SciPy')
+ if(active===2)article.innerHTML+='<p>演示节选自《建筑标准面.py》和《第七道檐_八面整层_v30_手改标准面.py》。下方三段分别负责排瓦、旋转与叠装检查。</p>'+stageInfo.map((a,i)=>mkCode(i,a[3])).join('')
+ if(active===6)article.innerHTML+=mkCode(3,'viewer.js')
+ drawer.showModal()
 }
 function zoom(url){let x=$('#lightbox img');x.src=url;x.className='';x.onclick=()=>x.classList.toggle('big');light.showModal()}
 document.querySelectorAll('.media').forEach(b=>b.onclick=()=>zoom(b.querySelector('img').src))
@@ -217,6 +263,7 @@ window.addEventListener('message',e=>{
 document.querySelectorAll('.launch').forEach(el=>el.onclick=()=>openApp(el))
 let accum=0,lastWheel=0,axis='',busy=false
 document.addEventListener('wheel',e=>{
+ if(e.target.closest?.('pre')&&e.target.scrollHeight>e.target.clientHeight)return
  if(appDialog.open||drawer.open||light.open||e.ctrlKey||e.altKey)return
  e.preventDefault()
  let now=performance.now(),horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey
@@ -246,7 +293,7 @@ document.addEventListener('keydown',e=>{
 let blockClick=0
 $('#reader').addEventListener('pointerdown',e=>{
  gesture=null
- if(!e.isPrimary||e._model||e.target.closest('input,.transport,.details,#tools,.side,.scrub')||e.pointerType==='mouse'&&e.target.id==='scene')return
+ if(!e.isPrimary||e._model||e.target.closest('input,pre,.transport,.details,#tools,.side,.scrub')||e.pointerType==='mouse'&&e.target.id==='scene')return
  gesture=[e.x,e.y,e.pointerId]
 })
 window.addEventListener('pointerup',e=>{
